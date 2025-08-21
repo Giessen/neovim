@@ -793,7 +793,7 @@ function M.add_predicate(name, handler, opts)
     error(string.format('Overriding existing predicate %s', name))
   end
 
-  if opts.all ~= false then
+  if opts.all then
     predicate_handlers[name] = handler
   else
     --- @param match table<integer, TSNode[]>
@@ -1106,7 +1106,7 @@ function Query:iter_matches(node, source, start, stop, opts)
       metadata = self:_apply_directives(directives, pattern_i, captures, source)
     end
 
-    if opts.all == false then
+    if not opts.all then
       -- Convert the match table into the old buggy version for backward
       -- compatibility. This is slow, but we only do it when the caller explicitly opted into it by
       -- setting `all` to `false`.
